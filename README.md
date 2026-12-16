@@ -8,7 +8,7 @@
 - 📜 **建模手记（29 个版本逐张对比）**：https://abyss-vi.github.io/history.html
 - 🎬 **拍摄分镜**：https://abyss-vi.github.io/board.html
 - 📦 **Blender 工程（127 MB）**：[Releases](https://github.com/abyss-vi/abyss-vi.github.io/releases)
-- 📺 **B 站视频**：__BILIBILI__
+- 📺 **B 站视频**：https://www.bilibili.com/video/BV1GNUPzKEcw
 
 ![同机位复刻](blender/reference/Main.png)
 
