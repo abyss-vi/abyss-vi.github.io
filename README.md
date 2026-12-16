@@ -4,10 +4,10 @@
 
 **全程没有手动建模。** 场景是在 ChatGPT 里用 Astra 6.3 一句句对话出来的（约 45 条 prompt，29 个版本），最终的 GPU 渲染、配乐和剪辑交给本地的 Claude Code（Opus 5.5）完成。下面完整交代了这些 prompt 是怎么写的。
 
-- 🌐 **在线浏览（WebGL，可环绕 / 飞行 / 观赏）**：https://__ORG__.github.io
-- 📜 **建模手记（29 个版本逐张对比）**：https://__ORG__.github.io/history.html
-- 🎬 **拍摄分镜**：https://__ORG__.github.io/board.html
-- 📦 **Blender 工程（127 MB）**：[Releases](https://github.com/__ORG__/__ORG__.github.io/releases)
+- 🌐 **在线浏览（WebGL，可环绕 / 飞行 / 观赏）**：https://abyss-vi.github.io
+- 📜 **建模手记（29 个版本逐张对比）**：https://abyss-vi.github.io/history.html
+- 🎬 **拍摄分镜**：https://abyss-vi.github.io/board.html
+- 📦 **Blender 工程（127 MB）**：[Releases](https://github.com/abyss-vi/abyss-vi.github.io/releases)
 - 📺 **B 站视频**：__BILIBILI__
 
 ![同机位复刻](blender/reference/Main.png)
@@ -76,7 +76,7 @@ AI 说出它对三个圈的理解后，我逐个纠正：
 
 > 后面完成后我打算拍视频展示，并且展示你是如何从0把它做起来的，这个应该没问题都保留制作的logging吧？
 
-所以才有了后面 29 个版本的[建模手记](https://__ORG__.github.io/history.html)。
+所以才有了后面 29 个版本的[建模手记](https://abyss-vi.github.io/history.html)。
 
 ### 3. 右下角的三个人（V4.3 → V4.7）
 
@@ -160,7 +160,7 @@ Claude 读完交接文档后，做了这些事：把脚本适配到本机的 Ble
 | V5.6 | 内拱背面 · 仪盘与检修台 | 2,528 | 393.3 万 |
 | V5.7 | 三人登岸 · 全身构图与脚底软影 | 2,528 | 393.3 万 |
 
-每个版本的截图都在 [`log/`](log/)，可以在[建模手记](https://__ORG__.github.io/history.html)里拖时间轴逐版对比。
+每个版本的截图都在 [`log/`](log/)，可以在[建模手记](https://abyss-vi.github.io/history.html)里拖时间轴逐版对比。
 
 ## 仓库结构
 
@@ -184,7 +184,7 @@ Claude 读完交接文档后，做了这些事：把脚本适配到本机的 Ble
 
 ## 自己渲染
 
-1. 从 [Releases](https://github.com/__ORG__/__ORG__.github.io/releases) 下载 `AbyssVI-5.7.blend`，放到 `blender/scene/VI-57.blend`。
+1. 从 [Releases](https://github.com/abyss-vi/abyss-vi.github.io/releases) 下载 `AbyssVI-5.7.blend`，放到 `blender/scene/VI-57.blend`。
 2. 装 Blender 4.3.2，用 `run.cmd`；只有 5.1 的话用 `run51.cmd`。具体步骤见 [`blender/README.md`](blender/README.md)。
 3. 配乐需要自己准备，放进 `blender/music/`。成片用的是 Kevin Penkin《The Golden City》，仓库不附带。
 
