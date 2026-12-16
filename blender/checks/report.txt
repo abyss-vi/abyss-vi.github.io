@@ -1,0 +1,7 @@
+0 288 max luma step 2.1 at 517.0 min contrast 36.75 top MAE [(5, np.float64(14.02)), (575, np.float64(13.81)), (57, np.float64(13.37))] angular range 12.48 17.18 peak time 2.42
+restart [[523.    21.75 157.67  57.61  11.27]
+ [525.    21.83 159.63  57.52  11.43]
+ [527.    21.92 161.37  57.52  11.22]]
+yaw 360.0
+1 144 max luma step 0.93 at 369.0 min contrast 42.27 top MAE [(357, np.float64(11.98)), (367, np.float64(11.96)), (363, np.float64(11.89))] angular range 0.16 10.26 peak time 11.92
+2 96 max luma step 0.17 at 575.0 min contrast 69.51 top MAE [(575, np.float64(2.29)), (573, np.float64(1.95)), (567, np.float64(1.85))] angular range 1.68 1.95 peak time 7.58

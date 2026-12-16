@@ -1,0 +1,7 @@
+CHECK 0 7200 0 None
+CHECK 1 3600 0 None
+CHECK 2 2400 145 (0.618, 557, -1, -1, 'D13 · 沿坡绒毯与苔尖.001')
+Blender 4.3.2
+Read blend: "/workspace/scratch/caccff3e44da/VI-57.blend"
+
+Blender quit

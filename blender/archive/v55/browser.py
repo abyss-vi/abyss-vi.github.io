@@ -1,0 +1,21 @@
+from playwright.sync_api import sync_playwright
+import sys
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader'] if len(sys.argv)==1 else ['--no-sandbox','--disable-webgl'])
+ p=b.new_page(viewport={'width':850,'height':580})
+ p.on('pageerror',lambda e:print('ERROR',e,flush=True))
+ p.on('console',lambda msg:print(msg.text[:150],flush=True) if msg.type=='error' else None)
+ p.goto('http://localhost:8855/',wait_until='domcontentloaded')
+ p.wait_for_function('!!current && !!pollen',timeout=60000)
+ print(p.evaluate('[hardware,phase,current.id,lite.filter(g=>g.wind).length]'),flush=True)
+ p.wait_for_timeout(1600)
+ p.locator('#wind').click(timeout=60000)
+ p.wait_for_timeout(600)
+ a=p.evaluate('phase')
+ p.screenshot(path='v55/ui'+str(len(sys.argv))+'.jpg')
+ assert a==p.evaluate('phase')
+ p.locator('#wind').click()
+ p.evaluate('jump(61)')
+ p.wait_for_function('current.id===61 && phase!=='+str(a))
+ print(p.evaluate('[running,phase,current.id,hardware?gl.getError():0]'),flush=True)
+ b.close()

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#27281e"><title>还来之都 · 深界六层</title><meta name="description" content="《来自深渊》深界六层三维场景，穿行于遗迹与云海之间。"><link rel="stylesheet" href="style.css?v=57"><link rel="preload" href="art/1.jpg?v=57" as="image"><link rel="icon" href="mark.svg"></head>
+<body>
+<canvas id="world" tabindex="0" aria-label="深界六层三维场景"></canvas>
+<div id="backdrop"></div>
+<div class="hud">
+<header><div class="brand"><img src="mark.svg" alt=""><div><div class="eyebrow">深 界 六 层<span></span>VI</div><h1>还来之都</h1></div></div>
+<div class="controls"><div class="mode glass"><button id="orbit" aria-pressed="true" title="环绕观察 · 1"><i data-i="orbit"></i>环绕</button><button id="fly" aria-pressed="false" title="自由飞行 · 2"><i data-i="fly"></i>飞行</button><button id="watch" title="实时运镜 · T"><i data-i="movie"></i>观赏</button></div>
+<button class="icon glass" id="guide" aria-label="操作指南" title="操作指南"><i data-i="help"></i></button>
+<button class="icon glass" id="clean" aria-label="隐藏界面" title="隐藏界面 · H"><i data-i="eye"></i></button>
+<button class="icon glass" id="full" aria-label="全屏" title="全屏 · F"><i data-i="full"></i></button></div></header>
+<aside class="rail glass"><button id="home" aria-label="回到全景" title="回到全景 · R"><i data-i="home"></i></button><hr><button id="plus" aria-label="拉近" title="拉近"><i data-i="plus"></i></button><button id="minus" aria-label="拉远" title="拉远"><i data-i="minus"></i></button><hr><button id="wind" aria-label="环境动态" aria-pressed="true" title="暂停环境动态"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a2 2 0 1 0-2-2M5 16h9a3 3 0 1 1-3 3"/></svg></button><a class="journal" href="board.html" title="80 秒拍摄分镜">分镜</a><a class="journal" href="history.html?v=58" aria-label="V5.7 建模手记" title="查看建模手记">5.7<br>手记</a><a class="journal" href="download.html" title="下载 Blender 工程" aria-label="下载 Blender 工程">下载</a></aside>
+<footer>
+<div hidden id="rail56" class="glass">
+<div><select id="choice56" aria-label="拍摄路线"><option value="0">井心环绕 · 360°</option><option value="1">穿过内拱</option><option value="2">三人登岸</option></select>
+<button id="hold56">暂停</button><button id="take56">接手飞行</button><button id="archive56">旧版短片</button></div>
+<div><input id="position56" type="range" min="0" max="24" step="0.01" value="0" aria-label="镜头位置"><output id="degree56">0°</output></div></div><div id="hint"></div><nav id="spots" aria-label="场景机位"></nav></footer>
+<div id="touch"><div id="joystick"><b></b></div><div id="lift"><button aria-label="上升" id="rise">升</button><button aria-label="下降" id="sink">降</button></div></div>
+</div>
+<button id="restore" class="icon glass" title="显示界面 · H" aria-label="显示界面"><i data-i="eye"></i></button>
+<div id="wait" role="status">正在展开深渊<span></span></div>
+<div id="focus"></div>
+<dialog id="help" class="sheet"><button class="icon close" aria-label="关闭"><i data-i="x"></i></button><h2>探索指南</h2><p>按 T 开启或退出实时运镜。拖动进度条定格，点击「接手飞行」从当前镜头继续探索。</p><p>右侧风纹按钮可暂停或继续云流、孢子、叶片与光照。环境每 24 秒循环一次。</p><div class="row"><strong>环绕观察</strong><span>左键拖动旋转，右键拖动平移。滚轮缩放，双击场景可更换环绕中心。选择机位后，可复制地址栏链接分享该机位。</span></div><div class="row"><strong>自由飞行</strong><span>拖动转头，W A S D 移动，Q 下降，E 上升。按住 Shift 加速，滚轮可前后移动。</span></div>
+<div class="row"><strong>触屏操作</strong><span>单指拖动，双指缩放和平移。飞行时用左侧摇杆移动，右侧升降。</span></div>
+<div class="row"><strong>快捷键</strong><span>1 环绕　2 飞行　R 全景　H 隐藏界面　F 全屏　T 观赏</span></div>
+<div class="range"><label for="speed">飞行速度</label><input type="range" id="speed" min="1" max="20" value="6"><output id="rate">6 m/s</output></div>
+<div class="meta">V5.7　·　<span id="renderer"></span></div></dialog>
+<dialog id="album" class="sheet"><button class="icon close" aria-label="关闭"><i data-i="x"></i></button><h2>全部机位</h2><section id="all"></section></dialog>
+<dialog id="cinema" aria-label="还来之都 · 观赏模式">
+<video id="movie" playsinline muted preload="none" poster="art/1.jpg?v=57" src="tour.mp4"></video>
+<div class="filmbar filmTop"><b>还来之都 · V4.9 观赏存档</b><button id="leave" aria-label="退出观赏" title="退出观赏 · Esc"><i data-i="x"></i></button></div>
+<div class="filmbar filmBottom">
+<div class="frow"><span id="shot"></span><button id="enterScene"><i data-i="orbit"></i>探索此处</button></div>
+<input type="range" id="seek" aria-label="影片进度" min="0" max="40.5" step=".01" value="0">
+<div class="frow"><button id="prev" aria-label="上一镜"><i data-i="prev"></i></button><button id="play" aria-label="暂停"></button><button id="next" aria-label="下一镜"><i data-i="next"></i></button><span id="clock"></span><button id="loop" aria-pressed="true" title="循环播放" aria-label="循环播放"><i data-i="repeat"></i></button><button id="screen" aria-label="全屏"><i data-i="full"></i></button></div>
+</div></dialog>
+<script src="engine.js?v=57"></script><script src="gpu.js?v=57"></script><script src="viewer.js?v=57"></script><script src="tour.js?v=57"></script></body></html>

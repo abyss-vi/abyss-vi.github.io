@@ -1,0 +1,9 @@
+*.blend
+*.blend1
+output/
+music/*.m4a
+music/*.mp3
+music/*.wav
+music/*.flac
+__pycache__/
+*:Zone.Identifier
